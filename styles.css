@@ -1,0 +1,175 @@
+/* --- VARIABLES DE COLOR (Elegante & Oscuro) --- */
+:root {
+    --bg-principal: #121212;
+    --bg-tarjeta: #1e1e1e;
+    --bg-lineas: #333333;
+    --texto-blanco: #ffffff;
+    --texto-gris: #adb5bd;
+    --acento-plata: #e9ecef;
+}
+
+/* --- ESTILOS GENERALES --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Times New Roman', Times, serif, sans-serif;
+}
+
+body {
+    background-color: var(--bg-principal);
+    color: var(--texto-blanco);
+    line-height: 1.6;
+    padding-bottom: 60px;
+}
+
+/* --- LOGO Y ENCABEZADO --- */
+header {
+    text-align: center;
+    padding: 80px 20px;
+    position: relative;
+    background: radial-gradient(circle, #222 0%, #121212 100%);
+    border-bottom: 1px solid var(--bg-lineas);
+}
+
+/* Contenedor del logo con el Mezcal detrás de la palabra */
+.logo-container {
+    position: relative;
+    display: inline-block;
+    margin-bottom: 15px;
+}
+
+/* Silueta del mezcal (Agave) usando SVG en CSS */
+.logo-bg-mezcal {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 150px;
+    height: 150px;
+    opacity: 0.12; /* Hace que el logo blanco se vea sutilmente detrás */
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><path d='M50 95 C52 75 62 60 75 50 C60 58 53 70 50 95 Z M50 95 C48 75 38 60 25 50 C40 58 47 70 50 95 Z M50 95 C55 70 70 50 85 30 C70 45 58 65 50 95 Z M50 95 C45 70 30 50 15 30 C30 45 42 65 50 95 Z M50 95 C50 60 55 40 60 5 C54 35 52 55 50 95 Z M50 95 C50 60 45 40 40 5 C46 35 48 55 50 95 Z' fill='%23ffffff'/></svg>");
+    background-repeat: no-repeat;
+    background-position: center;
+    pointer-events: none;
+}
+
+.logo-text {
+    font-size: 3.5rem;
+    font-weight: 400;
+    letter-spacing: 6px;
+    color: var(--texto-blanco);
+    position: relative;
+    z-index: 1;
+    text-transform: uppercase;
+}
+
+header p {
+    font-size: 1.1rem;
+    color: var(--texto-gris);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-top: 5px;
+}
+
+/* --- CONTENEDOR PRINCIPAL --- */
+.container {
+    max-width: 900px;
+    margin: 40px auto;
+    padding: 0 25px;
+}
+
+/* --- SECCIONES DEL MENÚ --- */
+.menu-section {
+    margin-bottom: 60px;
+}
+
+.section-title {
+    font-size: 1.6rem;
+    color: var(--acento-plata);
+    text-align: center;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    margin-bottom: 35px;
+    position: relative;
+}
+
+/* Línea sutil debajo del título de sección */
+.section-title::after {
+    content: '';
+    display: block;
+    width: 40px;
+    height: 1px;
+    background-color: var(--texto-gris);
+    margin: 10px auto 0 auto;
+}
+
+/* --- DISEÑO RESPONSIVO (GRID) --- */
+.menu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 25px;
+}
+
+.menu-item {
+    background-color: var(--bg-tarjeta);
+    border: 1px solid #2a2a2a;
+    padding: 25px;
+    border-radius: 4px;
+    transition: border-color 0.3s ease, transform 0.3s ease;
+}
+
+.menu-item:hover {
+    border-color: #555;
+    transform: translateY(-2px);
+}
+
+.item-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 12px;
+}
+
+.item-name {
+    font-size: 1.25rem;
+    font-weight: bold;
+    color: var(--texto-blanco);
+    letter-spacing: 1px;
+    padding-right: 15px;
+}
+
+.item-price {
+    font-size: 1.2rem;
+    font-weight: normal;
+    color: var(--acento-plata);
+    white-space: nowrap;
+}
+
+.item-description {
+    font-size: 0.95rem;
+    color: var(--texto-gris);
+    font-family: 'Segoe UI', sans-serif;
+    font-weight: 300;
+    line-height: 1.5;
+}
+
+/* --- PIE DE PÁGINA --- */
+footer {
+    text-align: center;
+    padding: 40px 20px;
+    border-top: 1px solid var(--bg-lineas);
+    background-color: #0d0d0d;
+}
+
+footer p {
+    font-family: 'Segoe UI', sans-serif;
+    font-size: 0.9rem;
+    color: var(--texto-gris);
+    margin-bottom: 8px;
+    letter-spacing: 1px;
+}
+
+footer .highlight {
+    color: var(--texto-blanco);
+}
